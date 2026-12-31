@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسائل السنة الجديدة لمارينا ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #172033 0%, #050811 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 36px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wrapper {
+            max-width: 760px;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            padding: 34px 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 900;
+            color: #fde68a;
+            margin-bottom: 14px;
+        }
+
+        .canvas-box {
+            width: 100%;
+            max-width: 360px;
+            height: 360px;
+            margin: 0 auto 24px;
+            border-radius: 22px;
+            background: radial-gradient(circle at 50% 38%, rgba(244, 63, 94, 0.14), rgba(2, 6, 23, 0.45) 70%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .msg-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 18px;
+            padding: 20px;
+            line-height: 1.75;
+            color: #e2e8f0;
+            font-size: 15px;
+        }
+
+        .msg-card strong {
+            display: block;
+            color: #fde68a;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .actions {
+            text-align: center;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(45deg, #f59e0b, #fbbf24);
+            color: #090d16;
+            font-weight: 900;
+            padding: 12px 28px;
+            border-radius: 50px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 25px;
+            }
+
+            .canvas-box {
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <h1>كل سنة وانتي طيبة يا روحيي ✨</h1>
+
+        <div class="canvas-box">
+            <canvas id="bouquetCanvas" width="420" height="420"></canvas>
+        </div>
+
+        <div class="cards">
+            <div class="msg-card">
+                <strong>بداية حلوة</strong>
+                أتمنى تكون سنة 2027 بداية خفيفة ومليانة أخبار مفرحة وراحة بال.
+            </div>
+            <div class="msg-card">
+                <strong>نجاح وتوفيق</strong>
+                يا رب تحققي في السنة الجديدة كل خطوة حلوة بتخططي ليها وتكون أيامك دايمًا بخير وتحققي كل اللي نفسك فيه.
+            </div>
+            <div class="msg-card">
+                <strong>لحظات جميلة</strong>
+                كل سنة وأنتِ طيبة يا مارينا، ويا رب تكون سنة مليانة ضحكة وذكريات حلوة مع كل اللي بتحبيهم.
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="sorry.html" class="back-btn">العودة</a>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById("bouquetCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const W = canvas.width;
+        const H = canvas.height;
+        const baseX = W / 2;
+        const baseY = 355;
+
+        const roses = [
+            {x: 210, y: 118, r: 42, cInner: "#ffe4e6", cMid: "#e11d48", cOuter: "#881337", delay: 0.25},
+            {x: 152, y: 142, r: 36, cInner: "#fce7f3", cMid: "#db2777", cOuter: "#831843", delay: 0.42},
+            {x: 268, y: 142, r: 36, cInner: "#fce7f3", cMid: "#db2777", cOuter: "#831843", delay: 0.56},
+            {x: 120, y: 186, r: 32, cInner: "#ffe4e6", cMid: "#f43f5e", cOuter: "#9f1239", delay: 0.70},
+            {x: 300, y: 186, r: 32, cInner: "#ffe4e6", cMid: "#f43f5e", cOuter: "#9f1239", delay: 0.82},
+            {x: 176, y: 190, r: 34, cInner: "#fecdd3", cMid: "#e11d48", cOuter: "#7f1d1d", delay: 0.94},
+            {x: 244, y: 190, r: 34, cInner: "#fecdd3", cMid: "#e11d48", cOuter: "#7f1d1d", delay: 1.06},
+            {x: 210, y: 168, r: 38, cInner: "#fff1f2", cMid: "#be123c", cOuter: "#4c0519", delay: 1.18}
+        ];
+
+        const leaves = [
+            {x: 148, y: 235, angle: -0.95, scale: 1.1},
+            {x: 272, y: 235, angle: 0.95, scale: 1.1},
+            {x: 112, y: 222, angle: -1.35, scale: 0.9},
+            {x: 308, y: 222, angle: 1.35, scale: 0.9},
+            {x: 210, y: 228, angle: -0.2, scale: 0.95},
+            {x: 215, y: 232, angle: 0.35, scale: 0.9}
+        ];
+
+        function clamp(v, min = 0, max = 1) {
+            return Math.max(min, Math.min(max, v));
+        }
+
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        function drawStem(targetX, targetY, progress) {
+            const p = easeOutCubic(clamp(progress));
+            if (p <= 0) return;
+
+            const curX = baseX + (targetX - baseX) * p;
+            const curY = baseY + (targetY - baseY) * p;
+            const ctrlX = baseX + (targetX - baseX) * 0.25;
+            const ctrlY = baseY - (baseY - targetY) * 0.5;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(baseX, baseY);
+            ctx.quadraticCurveTo(ctrlX, ctrlY, curX, curY);
+            const grad = ctx.createLinearGradient(baseX, baseY, curX, curY);
+            grad.addColorStop(0, "#14532d");
+            grad.addColorStop(1, "#4ade80");
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 5;
+            ctx.lineCap = "round";
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawLeaf(x, y, angle, scale, progress) {
+            const p = easeOutCubic(clamp(progress));
+            if (p <= 0) return;
+
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.scale(scale * p, scale * p);
+
+            const grad = ctx.createLinearGradient(0, -18, 0, 22);
+            grad.addColorStop(0, "#4ade80");
+            grad.addColorStop(0.6, "#16a34a");
+            grad.addColorStop(1, "#14532d");
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-22, -16, -24, -46, 0, -56);
+            ctx.bezierCurveTo(24, -46, 22, -16, 0, 0);
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -50);
+            ctx.strokeStyle = "rgba(187, 247, 208, 0.55)";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawRealisticRose(cx, cy, maxR, cInner, cMid, cOuter, progress) {
+            const p = easeOutCubic(clamp(progress));
+            if (p <= 0) return;
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            const s = 0.25 + 0.75 * p;
+            ctx.scale(s, s);
+
+            ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+            ctx.shadowBlur = 14;
+
+            const rings = [
+                {count: 8, dist: maxR * 0.56, rw: maxR * 0.58, rh: maxR * 0.50, rot: 0, colorA: cMid, colorB: cOuter},
+                {count: 7, dist: maxR * 0.36, rw: maxR * 0.46, rh: maxR * 0.40, rot: 0.45, colorA: cInner, colorB: cMid},
+                {count: 6, dist: maxR * 0.20, rw: maxR * 0.32, rh: maxR * 0.28, rot: 0.9, colorA: "#ffffff", colorB: cMid}
+            ];
+
+            rings.forEach((ring, rIdx) => {
+                for (let i = 0; i < ring.count; i++) {
+                    const ang = (Math.PI * 2 / ring.count) * i + ring.rot + (1 - p) * 0.3;
+                    ctx.save();
+                    ctx.rotate(ang);
+                    ctx.translate(ring.dist * p, 0);
+
+                    const g = ctx.createRadialGradient(-ring.rw * 0.2, 0, 2, 0, 0, ring.rw);
+                    g.addColorStop(0, ring.colorA);
+                    g.addColorStop(1, ring.colorB);
+
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, ring.rw, ring.rh, 0, 0, Math.PI * 2);
+                    ctx.fillStyle = g;
+                    ctx.fill();
+
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+                    ctx.lineWidth = rIdx === 2 ? 0.9 : 0.6;
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            });
+
+            ctx.beginPath();
+            ctx.arc(0, 0, maxR * 0.16, 0, Math.PI * 2);
+            const cg = ctx.createRadialGradient(0, 0, 1, 0, 0, maxR * 0.16);
+            cg.addColorStop(0, "#fff7ed");
+            cg.addColorStop(1, cMid);
+            ctx.fillStyle = cg;
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawWrapPaper(progress) {
+            const p = easeOutCubic(clamp(progress));
+            if (p <= 0) return;
+
+            ctx.save();
+            ctx.globalAlpha = p;
+
+            const bgGrad = ctx.createLinearGradient(110, 210, 310, 380);
+            bgGrad.addColorStop(0, "rgba(254, 243, 199, 0.85)");
+            bgGrad.addColorStop(1, "rgba(217, 119, 6, 0.55)");
+
+            ctx.beginPath();
+            ctx.moveTo(106, 218);
+            ctx.lineTo(314, 218);
+            ctx.lineTo(246, 376);
+            ctx.lineTo(174, 376);
+            ctx.closePath();
+            ctx.fillStyle = bgGrad;
+            ctx.fill();
+
+            const fgGrad = ctx.createLinearGradient(130, 240, 290, 370);
+            fgGrad.addColorStop(0, "rgba(255, 251, 235, 0.92)");
+            fgGrad.addColorStop(1, "rgba(180, 83, 9, 0.55)");
+
+            ctx.beginPath();
+            ctx.moveTo(132, 238);
+            ctx.lineTo(288, 238);
+            ctx.lineTo(238, 376);
+            ctx.lineTo(182, 376);
+            ctx.closePath();
+            ctx.fillStyle = fgGrad;
+            ctx.fill();
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(168, 304);
+            ctx.quadraticCurveTo(210, 322, 252, 304);
+            ctx.strokeStyle = "#f59e0b";
+            ctx.lineWidth = 9;
+            ctx.lineCap = "round";
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.ellipse(196, 314, 14, 8, -0.35, 0, Math.PI * 2);
+            ctx.ellipse(224, 314, 14, 8, 0.35, 0, Math.PI * 2);
+            ctx.fillStyle = "#fbbf24";
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(210, 313, 6.5, 0, Math.PI * 2);
+            ctx.fillStyle = "#fef08a";
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        const startTime = performance.now();
+
+        function render(now) {
+            const elapsed = (now - startTime) / 1000;
+            ctx.clearRect(0, 0, W, H);
+
+            roses.forEach((r, idx) => {
+                drawStem(r.x, r.y, (elapsed - idx * 0.06) / 0.55);
+            });
+
+            leaves.forEach((l, idx) => {
+                drawLeaf(l.x, l.y, l.angle, l.scale, (elapsed - (0.35 + idx * 0.07)) / 0.55);
+            });
+
+            roses.forEach((r) => {
+                drawRealisticRose(r.x, r.y, r.r, r.cInner, r.cMid, r.cOuter, (elapsed - r.delay) / 0.75);
+            });
+
+            drawWrapPaper((elapsed - 1.15) / 0.65);
+
+            if (elapsed < 2.8) {
+                requestAnimationFrame(render);
+            }
+        }
+
+        requestAnimationFrame(render);
+    </script>
+</body>
+
+</html>
