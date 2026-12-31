@@ -1,339 +1,304 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مصالحة لطيفة</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سنة جديدة سعيدة يا مارينا ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 50%, #ffb3c6 100%);
-      overflow-x: hidden;
-      position: relative;
-      padding: 20px;
-    }
+        body {
+            background: radial-gradient(circle at bottom, #0f172a 0%, #020617 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
 
-    .floating-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: auto;
+        }
 
-    .floating-item {
-      position: absolute;
-      bottom: -50px;
-      font-size: 24px;
-      opacity: 0.5;
-      animation: floatUp linear infinite;
-    }
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(12px);
+            padding: 40px 30px;
+            border-radius: 28px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            width: 90%;
+            pointer-events: auto;
+        }
 
-    @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
-      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
-    }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.15);
+            color: #ffd700;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+        }
 
-    .card {
-      position: relative;
-      z-index: 1;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      padding: 36px 28px;
-      border-radius: 28px;
-      box-shadow: 0 20px 45px rgba(255, 77, 109, 0.25);
-      text-align: center;
-      max-width: 560px;
-      width: 100%;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      transition: all 0.3s ease;
-    }
+        h1 {
+            font-size: 38px;
+            font-weight: 900;
+            background: linear-gradient(to left, #ffd700, #fff8dc, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
 
-    .emoji {
-      font-size: 56px;
-      margin-bottom: 12px;
-      display: inline-block;
-      animation: bounce 2s infinite;
-    }
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 17px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
 
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
 
-    h1 {
-      color: #c9184a;
-      font-size: 26px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
+        .time-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 15px 10px;
+        }
 
-    p {
-      color: #590d22;
-      font-size: 16px;
-      line-height: 1.7;
-      margin-bottom: 20px;
-      font-weight: 600;
-    }
+        .time-box span {
+            display: block;
+            font-size: 30px;
+            font-weight: 900;
+            color: #ffd700;
+        }
 
-    .message-box {
-      text-align: right;
-      line-height: 1.9;
-      font-size: 15px;
-    }
+        .time-box small {
+            color: #94a3b8;
+            font-size: 13px;
+        }
 
-    .password-input {
-      width: 100%;
-      padding: 12px 18px;
-      border-radius: 50px;
-      border: 2px solid #ffb3c6;
-      font-size: 16px;
-      text-align: center;
-      outline: none;
-      margin-bottom: 14px;
-      transition: border-color 0.2s;
-    }
+        .btn {
+            background: linear-gradient(45deg, #f59e0b, #eab308);
+            color: #020617;
+            border: none;
+            padding: 14px 32px;
+            font-size: 17px;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.35);
+        }
 
-    .password-input:focus {
-      border-color: #c9184a;
-    }
+        .btn:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(245, 158, 11, 0.5);
+        }
 
-    .error-msg {
-      color: #d90429;
-      font-size: 14px;
-      font-weight: 700;
-      min-height: 22px;
-      margin-bottom: 8px;
-    }
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
 
-    .buttons {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      min-height: 55px;
-    }
+        .status-msg {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #fde68a;
+        }
 
-    button {
-      border: none;
-      border-radius: 50px;
-      padding: 12px 26px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
+        .hint {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #64748b;
+        }
 
-    .primary-btn, #yesBtn {
-      background: linear-gradient(135deg, #ff4d6d, #c9184a);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(201, 24, 74, 0.35);
-    }
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 30px;
+            }
 
-    .primary-btn:hover, #yesBtn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 12px 25px rgba(201, 24, 74, 0.45);
-    }
+            .countdown {
+                gap: 8px;
+            }
 
-    #noBtn {
-      background: #fff0f3;
-      color: #a4133c;
-      border: 2px solid #ffb3c6;
-      position: relative;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .gallery img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 2px solid #ffc2d1;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
-      transition: transform 0.25s ease;
-    }
-
-    .gallery img:hover {
-      transform: scale(1.05);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .success-box h1 {
-      color: #2b9348;
-    }
-
-    .note {
-      font-size: 13px;
-      color: #800f2f;
-      margin-top: 14px;
-      opacity: 0.85;
-    }
-  </style>
+            .time-box span {
+                font-size: 22px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-  <!-- خلفية متحركة -->
-  <div class="floating-bg" id="floatingBg"></div>
+    <canvas id="fireworks"></canvas>
 
-  <!-- 1. صفحة الباسورد (تظهر أولاً) -->
-  <div class="card" id="lockCard">
-    <div class="emoji">🔒</div>
-    <h1>أهلاً بكِ!</h1>
-    <p>اكتبي الباسورد عشان تفتحي الصفحة:</p>
-    <input type="password" id="passwordInput" class="password-input" placeholder="اكتبي كلمة السر هنا..." />
-    <div class="error-msg" id="errorMsg"></div>
-    <button class="primary-btn" id="unlockBtn">فتح الصفحة ✨</button>
-  </div>
+    <div class="container">
+        <div class="badge">✨ العد التنازلي للعام الجديد ✨</div>
+        <h1 id="title">سنة جديدة سعيدة يا مارينا</h1>
+        <p class="subtitle">كل سنة وأنتِ طيبة يا مارينا، ويا رب تكون 2027 سنة حلوة ومليانة فرحة وراحة بال ليكي.</p>
 
-  <!-- 2. كارت المصالحة الرئيسي (مخفي في البداية) -->
-  <div class="card hidden" id="mainCard">
-    <div id="questionSection">
-      <div class="emoji">🥺</div>
-      <h1>حقك عليّ!</h1>
-      <p class="message-box">
-        بصي انا عارف اني زعلتك كتير، وعارف اني دايقتك اكتر من مره، وعارف اني غلطاتي كتيييير برضو، وعارف انك ادتيني بدل الفرصه مليون وانا مستغلتهاش.<br><br>
-        بس بأمانه رغم ده كلو بحبك، وبحب كل لحظه عشتها معاكي، وبحب كل حاجه بتحصل معاكي، واسف بأمانه عل كل حاجه. كل موقف عدى علينا وكل ذكرى حلوه بيننا لسه فاكراها ومش بتروح من بالي أبداً، عشان بجد وجودك كان فارق معايا جداً.<br><br>
-        برغم الفتره الكبيره ال بعدناها، حتا لو انتي شايفاها صغيره، بس انا بحبك بأمانه ولحد دلوقتي مش متخيل حياتي من غيرك ومش عارف اتخطا اي حاجه حلوه حصلت معاكي عشان كنت بحبك اكتر من نفسي.<br><br>
-        وبأمانه عارف انك ممكن تكوني وصلتي لمرحله انك خايفه من القرار انك ترجعي وتندمي، ومن حقك طبعاً تاخدي وقتك وتفكري براحتك من غير أي ضغط، بس انا حابب أقولك اني بجد ندمان على كل تقصير وحابب أكون شخص أحسن معاكي.<br><br>
-        عارف انك استحملتيني كتير وكتير جامد، وانا اسف تاني وتالت، بس عشان خاطري سامحيني.<br><br>
-        <strong>وبحبك موتت بأمانه</strong>
-      </p>
+        <div class="countdown" id="countdown">
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>يوم</small>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>ساعة</small>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>دقيقة</small>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>ثانية</small>
+            </div>
+        </div>
 
-      <div class="buttons">
-        <button id="yesBtn">صافي يا لبن ✨</button>
-        <button id="noBtn">لسه زعلانة شوية</button>
-      </div>
-      <div class="note" id="dynamicNote"></div>
+        <button class="btn" id="greetBtn" onclick="celebrate()" disabled>الرسائل تفتح بعد انتهاء الوقت</button>
+        <p class="status-msg" id="statusMsg">سيتم تفعيل زر الفتح تلقائيًا عند وصول العد التنازلي إلى الصفر.</p>
+        <p class="hint">يمكنك الضغط في أي مكان على الشاشة لتشغيل الألعاب النارية</p>
     </div>
 
-    <!-- رسالة ما بعد المصالحة + معرض الصور -->
-    <div id="successSection" class="hidden success-box">
-      <div class="emoji">🎉</div>
-      <h1>شكراً إنك صالحتيني!</h1>
-      <p>
-        وعد هحاول دايماً أكون أحسن وأخلي بالي من كلامي وتصرفاتي.<br>
-        دي شوية ذكريات حلوة لينا:
-      </p>
+    <script>
+        const targetDate = new Date("January 1, 2027 00:00:00").getTime();
+        let isTimeFinished = false;
 
-      <div class="gallery">
-        <img src="love1.jpeg" alt="ذكرى 1" onerror="this.style.display='none'" />
-        <img src="love2.jpeg" alt="ذكرى 2" onerror="this.style.display='none'" />
-        <img src="love3.jpeg" alt="ذكرى 3" onerror="this.style.display='none'" />
-        <img src="love4.jpeg" alt="ذكرى 4" onerror="this.style.display='none'" />
-        <img src="love5.jpeg" alt="ذكرى 5" onerror="this.style.display='none'" />
-        <img src="love6.jpeg" alt="ذكرى 6" onerror="this.style.display='none'" />
-      </div>
-    </div>
-  </div>
+        function unlockMessagesButton() {
+            isTimeFinished = true;
+            const btn = document.getElementById("greetBtn");
+            const statusMsg = document.getElementById("statusMsg");
+            btn.disabled = false;
+            btn.innerText = "اضغط للتهنئة 🎉";
+            statusMsg.innerText = "الوقت انتهى، يمكنك الآن فتح صفحة الرسائل.";
+        }
 
-  <script>
-    const CORRECT_PASSWORD = 'love';
-    const lockCard = document.getElementById('lockCard');
-    const mainCard = document.getElementById('mainCard');
-    const passwordInput = document.getElementById('passwordInput');
-    const unlockBtn = document.getElementById('unlockBtn');
-    const errorMsg = document.getElementById('errorMsg');
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const gap = targetDate - now;
 
-    function checkPassword() {
-      const value = passwordInput.value.trim().toLowerCase();
-      if (value === CORRECT_PASSWORD) {
-        lockCard.classList.add('hidden');
-        mainCard.classList.remove('hidden');
-      } else {
-        errorMsg.innerText = 'الباسورد غير صحيح.. حاولي تاني! 😉';
-        passwordInput.value = '';
-        passwordInput.focus();
-      }
-    }
+            if (gap <= 0) {
+                document.getElementById("title").innerText = "🎉 سنة جديدة سعيدة يا مارينا! 🎉";
+                document.getElementById("countdown").style.display = "none";
+                unlockMessagesButton();
+                return;
+            }
 
-    unlockBtn.addEventListener('click', checkPassword);
-    passwordInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') checkPassword();
-    });
+            const d = Math.floor(gap / (1000 * 60 * 60 * 24));
+            const h = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((gap % (1000 * 60)) / 1000);
 
-    const yesBtn = document.getElementById('yesBtn');
-    const noBtn = document.getElementById('noBtn');
-    const questionSection = document.getElementById('questionSection');
-    const successSection = document.getElementById('successSection');
-    const dynamicNote = document.getElementById('dynamicNote');
-    const floatingBg = document.getElementById('floatingBg');
+            document.getElementById("days").innerText = String(d).padStart(2, '0');
+            document.getElementById("hours").innerText = String(h).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(m).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(s).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
 
-    const messages = [
-      "فكري تاني كده.. الزعل وحش!",
-      "طب لو جبتلك حاجة حلوة؟ 🍫",
-      "خلاص بقى، حقك عليّ بجد!",
-      "المسامح كريم ✨",
-      "مش هسيبك غير لما نصالح بعض 😄"
-    ];
+        function celebrate() {
+            if (!isTimeFinished) return;
+            window.location.href = "messages.html";
+        }
 
-    let noClickCount = 0;
-    let yesScale = 1;
+        const canvas = document.getElementById("fireworks");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
 
-    const symbols = ['✨', '🌸', '💗', '⭐', '🌷'];
-    for (let i = 0; i < 18; i++) {
-      const el = document.createElement('div');
-      el.classList.add('floating-item');
-      el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
-      el.style.left = Math.random() * 100 + 'vw';
-      el.style.animationDuration = (Math.random() * 5 + 6) + 's';
-      el.style.animationDelay = Math.random() * 5 + 's';
-      el.style.fontSize = (Math.random() * 16 + 16) + 'px';
-      floatingBg.appendChild(el);
-    }
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
 
-    function moveNoButton() {
-      const maxX = window.innerWidth - noBtn.offsetWidth - 40;
-      const maxY = window.innerHeight - noBtn.offsetHeight - 40;
-      const randomX = Math.max(20, Math.floor(Math.random() * maxX));
-      const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+        const colors = ["#ffd700", "#ff595e", "#1982c4", "#8ac926", "#ffca3a", "#f472b6", "#ffffff"];
 
-      noBtn.style.position = 'fixed';
-      noBtn.style.left = randomX + 'px';
-      noBtn.style.top = randomY + 'px';
+        function createFirework(x, y) {
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const count = 45;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 / count) * i;
+                const speed = Math.random() * 4 + 1.5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color,
+                    size: Math.random() * 2.5 + 1
+                });
+            }
+        }
 
-      dynamicNote.innerText = messages[noClickCount % messages.length];
-      noClickCount++;
+        function animate() {
+            ctx.fillStyle = "rgba(2, 6, 23, 0.2)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      yesScale += 0.12;
-      yesBtn.style.transform = `scale(${Math.min(yesScale, 1.8)})`;
-    }
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.04;
+                p.alpha -= 0.015;
 
-    noBtn.addEventListener('mouseover', moveNoButton);
-    noBtn.addEventListener('click', moveNoButton);
+                if (p.alpha <= 0) {
+                    particles.splice(index, 1);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                }
+            });
 
-    yesBtn.addEventListener('click', () => {
-      questionSection.classList.add('hidden');
-      successSection.classList.remove('hidden');
-      noBtn.style.display = 'none';
+            requestAnimationFrame(animate);
+        }
 
-      confetti({
-        particleCount: 150,
-        spread: 80,
-        origin: { y: 0.6 }
-      });
-    });
-  </script>
+        animate();
+
+        setInterval(() => {
+            createFirework(
+                Math.random() * canvas.width,
+                Math.random() * (canvas.height * 0.5)
+            );
+        }, 1200);
+
+        canvas.addEventListener("click", (e) => {
+            createFirework(e.clientX, e.clientY);
+        });
+    </script>
 </body>
+
 </html>
